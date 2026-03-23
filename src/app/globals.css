@@ -1,0 +1,67 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #FDF8F0;
+  --bg-secondary: #F5EDE3;
+  --text-primary: #2C2418;
+  --text-secondary: #6B5B4D;
+  --accent-light: #F5D5A0;
+  --accent-medium: #E8A849;
+  --accent-strong: #C4622D;
+  --accent-deep: #8B3A1F;
+  --growth-green: #7A9E6D;
+  --people-gold: #D4A84B;
+  --card-bg: #FFFFFF;
+  --card-border: #E8DDD0;
+  --heatmap-empty: #F0E8DC;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-light: var(--accent-light);
+  --color-accent-medium: var(--accent-medium);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
+  --color-growth-green: var(--growth-green);
+  --color-people-gold: var(--people-gold);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-heatmap-empty: var(--heatmap-empty);
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* 카운터 애니메이션 */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-count-up {
+  animation: countUp 0.6s ease-out forwards;
+}
