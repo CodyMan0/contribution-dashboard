@@ -69,7 +69,7 @@ export default function Footer() {
 
           <div className="flex justify-center gap-4">
             <a
-              href="https://github.com/juyoung"
+              href="https://github.com/CodyMan0"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-xl border border-card-border bg-card-bg hover:bg-bg-secondary transition-colors text-sm text-text-secondary hover:text-text-primary"
@@ -80,7 +80,7 @@ export default function Footer() {
               GitHub
             </a>
             <a
-              href="https://linkedin.com/in/juyoung"
+              href="https://www.linkedin.com/in/brian0/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-xl border border-card-border bg-card-bg hover:bg-bg-secondary transition-colors text-sm text-text-secondary hover:text-text-primary"
