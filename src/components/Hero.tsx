@@ -22,7 +22,7 @@ function AnimatedCounter({ end, suffix, duration = 2000 }: { end: number; suffix
   }, [end, duration]);
 
   return (
-    <span className="font-mono text-3xl md:text-4xl font-bold text-accent-strong">
+    <span className="font-mono text-4xl md:text-5xl font-bold text-accent-strong">
       {count}
       <span className="text-lg md:text-xl text-accent-medium">{suffix}</span>
     </span>
@@ -32,11 +32,32 @@ function AnimatedCounter({ end, suffix, duration = 2000 }: { end: number; suffix
 export default function Hero() {
   return (
     <section className="min-h-screen flex flex-col items-center justify-center px-6 py-20 relative overflow-hidden">
-      {/* 배경 장식 */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-64 h-64 bg-accent-light/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-80 h-80 bg-growth-green/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-people-gold/10 rounded-full blur-3xl" />
+      {/* 위도/경도 좌표 그리드 오버레이 */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.07]">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="geo-grid" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="120" stroke="var(--accent-deep)" strokeWidth="0.5" />
+              <line x1="0" y1="0" x2="120" y2="0" stroke="var(--accent-deep)" strokeWidth="0.5" />
+            </pattern>
+            <pattern id="geo-grid-major" x="0" y="0" width="360" height="360" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="360" stroke="var(--accent-deep)" strokeWidth="1" />
+              <line x1="0" y1="0" x2="360" y2="0" stroke="var(--accent-deep)" strokeWidth="1" />
+              {/* 교차점 십자 마커 */}
+              <circle cx="0" cy="0" r="2" fill="var(--accent-deep)" />
+              <circle cx="360" cy="0" r="2" fill="var(--accent-deep)" />
+              <circle cx="0" cy="360" r="2" fill="var(--accent-deep)" />
+              <circle cx="360" cy="360" r="2" fill="var(--accent-deep)" />
+              {/* 좌표 눈금 */}
+              <line x1="120" y1="0" x2="120" y2="6" stroke="var(--accent-deep)" strokeWidth="0.8" />
+              <line x1="240" y1="0" x2="240" y2="6" stroke="var(--accent-deep)" strokeWidth="0.8" />
+              <line x1="0" y1="120" x2="6" y2="120" stroke="var(--accent-deep)" strokeWidth="0.8" />
+              <line x1="0" y1="240" x2="6" y2="240" stroke="var(--accent-deep)" strokeWidth="0.8" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#geo-grid)" />
+          <rect width="100%" height="100%" fill="url(#geo-grid-major)" />
+        </svg>
       </div>
 
       <motion.div
@@ -47,17 +68,17 @@ export default function Hero() {
       >
         {/* 소개 라벨 */}
         <motion.div
-          className="inline-block mb-6 px-4 py-1.5 bg-bg-secondary rounded-full border border-card-border"
+          className="inline-block mb-6 px-4 py-1.5 bg-accent-strong rounded-full"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <span className="text-sm text-text-secondary">Frontend Developer</span>
+          <span className="text-sm font-medium text-white">Frontend Developer</span>
         </motion.div>
 
         {/* 이름 */}
         <motion.h1
-          className="text-4xl md:text-6xl font-bold text-text-primary mb-4 tracking-tight"
+          className="text-5xl md:text-7xl font-bold text-text-primary mb-4 tracking-tight"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -65,13 +86,13 @@ export default function Hero() {
           이주영의{" "}
           <span className="relative">
             <span className="relative z-10 text-accent-strong">기여 지도</span>
-            <span className="absolute bottom-1 left-0 w-full h-3 bg-accent-light/50 -z-0" />
+            <span className="absolute bottom-1 left-0 w-full h-3 bg-accent-medium -z-0" />
           </span>
         </motion.h1>
 
         {/* 부제 */}
         <motion.p
-          className="text-lg md:text-xl text-text-secondary mb-12 leading-relaxed"
+          className="text-xl md:text-2xl text-text-secondary mb-12 leading-relaxed"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
