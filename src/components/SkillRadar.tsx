@@ -277,8 +277,10 @@ function GrowthCurve() {
 
 export default function SkillRadar() {
   return (
-    <section className="py-20 px-6" id="skills">
-      <div className="max-w-5xl mx-auto">
+    <section className="py-20 px-6 bg-white relative overflow-hidden" id="skills">
+      {/* 대격자 그리드 */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(var(--accent-deep) 1px, transparent 1px), linear-gradient(90deg, var(--accent-deep) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
+      <div className="max-w-5xl mx-auto relative z-10">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
