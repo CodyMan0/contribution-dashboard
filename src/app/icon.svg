@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="pin-fill" x1="16" y1="2" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9bade3"/>
+      <stop offset="100%" stop-color="#536db1"/>
+    </linearGradient>
+    <linearGradient id="pin-shadow" x1="16" y1="12" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d2e6e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0d2e6e" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Map pin body (teardrop) -->
+  <path
+    d="M16 2C10.477 2 6 6.477 6 12c0 7.5 10 18 10 18s10-10.5 10-18c0-5.523-4.477-10-10-10z"
+    fill="url(#pin-fill)"
+  />
+
+  <!-- Subtle depth overlay -->
+  <path
+    d="M16 2C10.477 2 6 6.477 6 12c0 7.5 10 18 10 18s10-10.5 10-18c0-5.523-4.477-10-10-10z"
+    fill="url(#pin-shadow)"
+  />
+
+  <!-- Inner highlight ring -->
+  <circle cx="16" cy="12" r="6.5" fill="none" stroke="#FDF8F0" stroke-width="0.75" stroke-opacity="0.4"/>
+
+  <!-- Code brackets: </> centered in the pin circle -->
+  <!-- Left angle bracket < -->
+  <path
+    d="M13.5 9.5 L11.2 12 L13.5 14.5"
+    stroke="#FDF8F0"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Right angle bracket > -->
+  <path
+    d="M18.5 9.5 L20.8 12 L18.5 14.5"
+    stroke="#FDF8F0"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Forward slash / -->
+  <line
+    x1="17"
+    y1="9.2"
+    x2="15"
+    y2="14.8"
+    stroke="#FDF8F0"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-opacity="0.9"
+  />
+</svg>
