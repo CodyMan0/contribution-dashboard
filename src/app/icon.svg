@@ -1,58 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<svg width="32" height="32" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="pin-fill" x1="16" y1="2" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pin-grad" x1="16" y1="6" x2="16" y2="36" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#9bade3"/>
       <stop offset="100%" stop-color="#536db1"/>
     </linearGradient>
-    <linearGradient id="pin-shadow" x1="16" y1="12" x2="16" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0d2e6e" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0d2e6e" stop-opacity="0.35"/>
-    </linearGradient>
   </defs>
 
-  <!-- Map pin body (teardrop) -->
+  <!-- 지도 핀 (씨앗/물방울 형태) -->
   <path
-    d="M16 2C10.477 2 6 6.477 6 12c0 7.5 10 18 10 18s10-10.5 10-18c0-5.523-4.477-10-10-10z"
-    fill="url(#pin-fill)"
+    d="M16 6C21.523 6 26 10.477 26 16C26 17.8 25.3 19.7 24.4 21.4C23.5 23.1 22.3 24.8 21.1 26.3C19.6 28.2 18 29.9 16.4 31.5L16 31.9L15.6 31.5C14 29.9 12.4 28.2 10.9 26.3C9.7 24.8 8.5 23.1 7.6 21.4C6.7 19.7 6 17.8 6 16C6 10.477 10.477 6 16 6Z"
+    fill="url(#pin-grad)"
+    stroke="white"
+    stroke-width="0.5"
   />
 
-  <!-- Subtle depth overlay -->
-  <path
-    d="M16 2C10.477 2 6 6.477 6 12c0 7.5 10 18 10 18s10-10.5 10-18c0-5.523-4.477-10-10-10z"
-    fill="url(#pin-shadow)"
-  />
+  <!-- 씨앗에서 자라는 새싹 -->
+  <!-- 줄기 -->
+  <path d="M16 13.5C16 13.5 16 8 16 5.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- 왼쪽 잎 -->
+  <path d="M16 7.5C16 7.5 12.5 5.5 12 3C14 3.5 16 5.5 16 7.5Z" fill="white" fill-opacity="0.9"/>
+  <!-- 오른쪽 잎 -->
+  <path d="M16 6C16 6 19.5 4 20 1.5C18 2 16 4 16 6Z" fill="white" fill-opacity="0.7"/>
 
-  <!-- Inner highlight ring -->
-  <circle cx="16" cy="12" r="6.5" fill="none" stroke="#FDF8F0" stroke-width="0.75" stroke-opacity="0.4"/>
-
-  <!-- Code brackets: </> centered in the pin circle -->
-  <!-- Left angle bracket < -->
-  <path
-    d="M13.5 9.5 L11.2 12 L13.5 14.5"
-    stroke="#FDF8F0"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    fill="none"
-  />
-  <!-- Right angle bracket > -->
-  <path
-    d="M18.5 9.5 L20.8 12 L18.5 14.5"
-    stroke="#FDF8F0"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    fill="none"
-  />
-  <!-- Forward slash / -->
-  <line
-    x1="17"
-    y1="9.2"
-    x2="15"
-    y2="14.8"
-    stroke="#FDF8F0"
-    stroke-width="1.4"
-    stroke-linecap="round"
-    stroke-opacity="0.9"
-  />
+  <!-- 핀 안의 씨앗 (작은 원) -->
+  <circle cx="16" cy="17" r="3.5" fill="white" fill-opacity="0.2" stroke="white" stroke-width="0.8"/>
+  <!-- 씨앗 갈라짐 표현 -->
+  <path d="M16 14.5C16 14.5 14.5 16.5 14.8 18.5" stroke="white" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <path d="M16 14.5C16 14.5 17.5 16.5 17.2 18.5" stroke="white" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.6"/>
 </svg>
