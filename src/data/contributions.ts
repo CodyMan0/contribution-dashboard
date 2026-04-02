@@ -21,9 +21,15 @@ export interface Milestone {
   type: "struggle" | "breakthrough" | "achievement";
 }
 
+export interface SkillRationale {
+  text: string;
+  company: "futurism" | "opendoctor" | "personal";
+}
+
 export interface SkillData {
   axis: string;
   value: number;
+  rationale: SkillRationale[];
 }
 
 // 카테고리 라벨
@@ -154,71 +160,74 @@ export const milestones: Milestone[] = [
   { date: "2026-01", title: "CRM 32개 기능 완성", description: "2개월간 구솔루션 완전 교체, 750만원 외주 대체", type: "achievement" },
 ];
 
-// 스킬 레이더 데이터
+// 스킬 레이더 데이터 (1~5점 기준)
+// 1: 학습 중 | 2: 실무 적용, 가이드 필요 | 3: 독립 설계/구현 | 4: 팀 영향 (교육, 프로세스) | 5: 조직 임팩트
 export const skillRadar: SkillData[] = [
-  { axis: "Frontend", value: 82 },
-  { axis: "Backend", value: 45 },
-  { axis: "DevOps", value: 50 },
-  { axis: "소통/문서화", value: 85 },
-  { axis: "프로덕트 사고", value: 75 },
-  { axis: "보안", value: 35 },
+  { axis: "Frontend", value: 3, rationale: [
+    { text: "React/Next.js 마이그레이션 주도", company: "opendoctor" },
+    { text: "LCP 50% 단축", company: "futurism" },
+    { text: "Storybook 기반 디자인 시스템 구축", company: "opendoctor" },
+  ]},
+  { axis: "Backend", value: 2, rationale: [
+    { text: "FastAPI 수정 경험", company: "futurism" },
+    { text: "Repository 패턴 적용", company: "futurism" },
+  ]},
+  { axis: "DevOps", value: 1, rationale: [
+    { text: "GitHub Actions CI/CD 구축", company: "futurism" },
+    { text: "AWS Elastic Beanstalk 배포 경험", company: "futurism" },
+  ]},
+  { axis: "소통/문서화", value: 3, rationale: [
+    { text: "Git 교육 세션 3주 진행", company: "opendoctor" },
+    { text: "QA 프로세스 혁신", company: "opendoctor" },
+    { text: "사용성 회의 주도", company: "opendoctor" },
+  ]},
+  { axis: "프로덕트 사고", value: 2, rationale: [
+    { text: "리포트 자동화 480분→2분", company: "futurism" },
+    { text: "SEO 클릭 7.5배 증가 증명", company: "opendoctor" },
+  ]},
+  { axis: "보안", value: 1, rationale: [
+    { text: "RBAC 권한 시스템 구축", company: "futurism" },
+    { text: "OWASP Top 10 학습 중", company: "personal" },
+  ]},
 ];
 
 // 핵심 기여 카드
 export const featuredContributions = [
   {
-    icon: "clock",
     title: "리포트 자동화",
     before: "480분",
     after: "2분",
     improvement: "99.6%↓",
     description: "동료의 야근을 줄이고 싶었던 마음에서 시작된 자동화",
     category: "work" as const,
+    company: "futurism" as const,
   },
   {
-    icon: "search",
     title: "SEO 임팩트",
     before: "클릭 10회",
     after: "클릭 75회",
     improvement: "7.5x↑",
     description: "Flutter→Next.js 마이그레이션으로 비즈니스 가치 증명",
     category: "work" as const,
+    company: "opendoctor" as const,
   },
   {
-    icon: "shield",
-    title: "RBAC 권한 시스템",
-    before: "권한 없음",
-    after: "역할 기반 접근제어",
-    improvement: "보안 강화",
-    description: "AWS IAM을 참고해 처음부터 설계하고 구현",
-    category: "work" as const,
-  },
-  {
-    icon: "users",
     title: "Git 교육 세션",
     before: "팀 Git 이해도 낮음",
     after: "3주 교육 완료",
     improvement: "팀 역량↑",
     description: "동료들의 Git 워크플로우 이해를 위해 자발적으로 세션 진행",
     category: "people" as const,
+    company: "opendoctor" as const,
   },
   {
-    icon: "layout",
     title: "CRM 완전 교체",
     before: "구솔루션",
     after: "32개 기능 신규",
     improvement: "100% 전환",
     description: "2개월간 집중 개발로 레거시 완전 교체 + 외주 750만원 절감",
     category: "work" as const,
-  },
-  {
-    icon: "heart",
-    title: "광야기에서 회복",
-    before: "200곳 탈락",
-    after: "4곳 동시 합격",
-    improvement: "회복력",
-    description: "1년 9개월의 좌절을 넘어, 넘어져도 다시 일어나는 사람",
-    category: "growth" as const,
+    company: "opendoctor" as const,
   },
 ];
 
