@@ -31,7 +31,7 @@ function AnimatedCounter({ end, suffix, duration = 2000 }: { end: number; suffix
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-6 py-20 relative overflow-hidden">
+    <section id="hero" className="min-h-dvh snap-start flex flex-col items-center justify-center px-6 py-20 relative overflow-hidden">
       {/* 위도/경도 좌표 그리드 오버레이 */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.07]">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -61,7 +61,7 @@ export default function Hero() {
       </div>
 
       <motion.div
-        className="relative z-10 text-center max-w-3xl"
+        className="relative z-10 text-center max-w-4xl"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
@@ -73,7 +73,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <span className="text-sm font-medium text-white">Frontend Developer</span>
+          <span className="text-sm font-medium text-white">Contribution Driven FE</span>
         </motion.div>
 
         {/* 이름 */}
